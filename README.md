@@ -18,8 +18,10 @@ Designed editions:
 - **PDF (English):** [download](https://github.com/1even-lab/capture-framework/releases/latest/download/CAPTURE-Agentic-Analytics-Framework-1.0.pdf)
   from the latest [release](https://github.com/1even-lab/capture-framework/releases/latest)
 
-Version 1.0. Both editions describe the same framework. The English edition is the fuller
+Version 1.1. Both editions describe the same framework. The English edition is the fuller
 one; the Russian edition is a more concise editorial version, not a line-by-line translation.
+The English web edition follows 1.1; the Russian web edition and the PDF still carry the
+1.0 text.
 
 ## What is Agentic Analytics
 
@@ -83,8 +85,8 @@ do the work and whose role changes the most.
 
 ## Status and feedback
 
-This is version 1.0 of a living framework: it is a generalization of a real implementation
-process and will change as practice does. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
+This is a living framework: it generalizes a real implementation and will change as practice
+does. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 Questions, objections and field experience are welcome — open an
 [issue](https://github.com/1even-lab/capture-framework/issues).
