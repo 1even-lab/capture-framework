@@ -102,7 +102,8 @@ Each analyst gets an agent that speeds up SQL, data exploration,
 decomposition, modelling, visualization and routine technical work.
 Tasks that took hours or days can often be done in minutes or hours.
 
-As the agent takes on execution, analysts spend more time on what makes the capability
+The bigger change is in the analyst's role. As the agent takes on
+execution, analysts spend more time on what makes the capability
 reliable: checking conclusions, refining business semantics, formalizing
 methods, finding edge cases and turning their expertise into reusable
 knowledge.
@@ -156,8 +157,9 @@ A typical cycle:
 **Business Question → Understand → Plan → Query & Analyse → Test →
 Iterate → Explain**
 
-It is agentic because the agent performs a sequence of connected
-actions: it reads intermediate results and adjusts the next step.
+It is agentic not because it is autonomous but because the agent performs
+a sequence of connected actions: it reads intermediate results and
+adjusts the next step.
 
 The human stays in the loop. Depending on the system's maturity, the
 human asks the question, validates the result, decides which actions are
@@ -179,7 +181,7 @@ layers.
 The base is the company's actual data: databases, warehouses, data
 marts, BI systems and other sources.
 
-Agentic Analytics does not fix poor data and does not remove the need
+Agentic Analytics does not automatically fix poor data and does not remove the need
 for sound data architecture. But the first implementation does not need
 a perfect platform. It can start with the data that exists; real work
 will show where it is weak.
@@ -227,7 +229,7 @@ Codex, Cursor, an enterprise AI interface or, where it fits, a Slack bot.
 > **Bring the analytical capability into the user's working environment
 > instead of building another analytics interface by default.**
 
-Native AI interfaces can also be cheaper. They give access to leading
+For many users, native AI interfaces are also simpler and cheaper. They give access to leading
 models through per-user enterprise or professional subscriptions, instead
 of routing every interaction through metered API usage and maintaining a
 custom platform. This depends on provider terms, usage patterns,
@@ -338,7 +340,7 @@ The agent tries to do the work: understand the problem, find sources,
 write SQL or code, inspect the data, form hypotheses and return a
 result.
 
-The first answers will expose problems. The agent may pick the wrong
+The first answers will almost inevitably expose problems. The agent may pick the wrong
 table, misread a field, use an outdated source, make a wrong join, miss
 an internal metric definition or misinterpret a business term. Each error shows **which corporate context
 the system is missing**.
@@ -455,10 +457,11 @@ lives in a SQL recipe or code, other components reference it.
 | Routing / invariants       | Agent instructions                          |
 | Access control             | Infrastructure / database configuration     |
 
-The second principle is **progressive disclosure**. The agent does not
-need the whole knowledge base in every context. A small always-on layer
-holds routing and invariants; domain semantics, recipes and skills are
-loaded when needed.
+Besides one owner per fact, the Harness follows **progressive
+disclosure**. The agent does not need the whole knowledge base in every
+context. A small always-on layer holds routing and invariants; domain
+semantics, recipes and skills are loaded when needed. This reduces noise
+and conflicting instructions.
 
 ---
 
@@ -519,8 +522,8 @@ ask follow-up questions, how to check evidence, when to involve an
 analyst and where human judgment is still required.
 
 The most effective format is a hands-on workshop with the user's own
-questions and real company data. It shows a new way of working: a
-business question can be investigated directly in a dialogue with the
+questions and real company data. It is not a prompting course: it shows
+a new way of working, in which a business question can be investigated directly in a dialogue with the
 analytical capability.
 
 > **Democratization does not mean giving everyone access to everything.
