@@ -5,6 +5,15 @@ All notable changes to the CAPTURE Framework are recorded here.
 Versioning: a **major** version changes the stages or the core principles; a **minor** version
 adds or reworks sections without changing the structure; a **patch** fixes wording and errors.
 
+## 1.0.1 — December 2026
+
+Wording only; stages, principles and structure are unchanged.
+
+- Both editions: removed repeated pull quotes, filler phrases and promotional passages;
+  shortened the closing sections.
+- English edition: fixed the owner table in 12.3, which rendered as plain text.
+- The designed editions (web and PDF) still carry the 1.0 text.
+
 ## 1.0 — November 2026
 
 First public release.
