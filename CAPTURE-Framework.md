@@ -102,7 +102,7 @@ backlog and slows down. Analysts are then moved into Product, Marketing,
 Finance, Risk or Operations. Over time tools and practices fragment,
 definitions diverge, and the organization needs standardization again.
 
-These swings are not management failures. They reflect a real tension
+These swings are not necessarily management failures. They reflect a real tension
 between speed, specialization and standardization. Each transition still
 costs something: management overhead, coordination, onboarding, changed
 responsibilities, moved people and sometimes lost tacit expertise.
@@ -136,7 +136,7 @@ team.
 
 Each analyst gets an agent that speeds up SQL, data exploration,
 decomposition, modelling, visualization and routine technical work.
-Tasks that took hours or days often take minutes or hours.
+Tasks that took hours or days can often be done in minutes or hours.
 
 The analyst's role changes more than their speed. As the agent takes on
 execution, analysts spend more time on what makes the capability
@@ -188,7 +188,7 @@ example:
 To answer it, an agent may decide which metrics to decompose, pick the
 sources and periods, run several queries, compare segments, test
 alternative explanations, find a shift in player mix, build a chart and
-write up the conclusion.
+write up a conclusion backed by the evidence.
 
 A typical cycle:
 
@@ -320,8 +320,8 @@ Bring proven analytical capability directly to business decision-makers.
 > **Connect. Play. Scale.**
 
 The difference from a "build the platform first" approach is the order.
-Semantics and the Harness are not designed up front; much of them is
-grown from real analytical work.
+Semantics and the Harness are not designed completely up front; much of
+them is grown from real analytical work.
 
 ---
 
@@ -524,7 +524,7 @@ The test:
 
 Security was not ignored until now: minimum guardrails exist from
 CONNECT. At this stage the architecture has to support many users with
-different permissions.
+different permissions, at controlled scale.
 
 ---
 
@@ -626,7 +626,7 @@ they can be a simpler and cheaper route to adoption.
 A custom API-based layer is justified when the organization needs what
 native interfaces cannot provide: specialized workflows, central
 orchestration, custom UX, automation or specific integrations. Decide on
-**total cost and control requirements**, not on the assumption that
+**total economics and control requirements**, not on the assumption that
 Agentic Analytics needs a custom front end.
 
 ---
@@ -640,7 +640,7 @@ An investigation can start when the question comes up, not after a
 request waits for analyst capacity. More hypotheses fit into the same
 decision window, and analytical queues matter less.
 
-Demand also grows. Questions that seemed too small, too exploratory or
+Demand can also grow. Questions that seemed too small, too exploratory or
 too expensive for a formal request can now be investigated.
 
 ## For Analysts
@@ -698,9 +698,10 @@ what must be verified and where human judgment is required.
 
 Analytics is a function where these patterns can be learned and measured
 clearly; the lessons then carry over to Finance, Risk, Product,
-Operations and other knowledge-heavy areas. Organizations that learn
-them earlier will be able to scale them faster as models and tools
-improve.
+Operations and other knowledge-heavy areas. What matters is how quickly a
+company accumulates this learning, not whether it has AI initiatives.
+Organizations that learn earlier will be able to scale faster as models
+and tools improve.
 
 > **If the AI-native transformation has not started, Agentic Analytics
 > is a good place to begin. If it is underway, Agentic Analytics is a
