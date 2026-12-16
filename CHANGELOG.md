@@ -12,7 +12,8 @@ Wording only; stages, principles and structure are unchanged.
 - Both editions: removed repeated pull quotes, filler phrases and promotional passages;
   shortened the closing sections.
 - English edition: fixed the owner table in 12.3, which rendered as plain text.
-- The designed editions (web and PDF) still carry the 1.0 text.
+- The English web edition follows the new text. The Russian web edition and the PDF still
+  carry the 1.0 text.
 
 ## 1.0 — November 2026
 

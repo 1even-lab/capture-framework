@@ -20,8 +20,8 @@ Designed editions:
 
 Version 1.0.1. Both editions describe the same framework. The English edition is the fuller
 one; the Russian edition is a more concise editorial version, not a line-by-line translation.
-The designed web editions and the PDF still carry the 1.0 text; 1.0.1 only tightened the
-wording.
+The English web edition follows 1.0.1; the Russian web edition and the PDF still carry the
+1.0 text (1.0.1 only tightened the wording).
 
 ## What is Agentic Analytics
 
