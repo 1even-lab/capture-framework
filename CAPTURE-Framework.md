@@ -4,52 +4,28 @@
 
 ### A Practical Framework for Implementing Agentic Analytics
 
-**English** · [Русский](CAPTURE-Framework.ru.md) · Version 1.0.1 · [1even.lab](https://github.com/1even-lab)
+**English** · [Русский](CAPTURE-Framework.ru.md) · Version 1.1 · [1even.lab](https://github.com/1even-lab)
 
 ---
 
 ## Introduction
 
-Analytics does not exist to produce reports, dashboards, SQL queries or
-research. These are instruments. The product of analytics is a better
-management decision.
-
-Over the past fifteen years companies have collected more data, built
-warehouses, BI platforms and data products, hired analysts, data
-engineers and data scientists, adopted machine learning and set up data
-governance. For digital businesses with many customers, transactions and
-events, data has become one of the main ways an organization observes
-itself and makes decisions.
-
-In this model, supporting more decisions with data usually means more
-analytical capacity: people who understand the data structures, write
-queries, know statistical methods, interpret results and translate a
-business question into a technical investigation.
-
-Dashboards, standard reporting, data products and automation absorb part
-of the demand. New, ambiguous and complex questions still go through a
-human cycle: formulate the task, transfer context, wait for the
-investigation, clarify, validate the result, discuss the conclusions.
-
-LLMs and AI agents change the cost of that cycle. Analytical,
-statistical, programming and research expertise is now available through
-natural language. Given governed access to corporate data, business
-semantics and analytical methods, an agent can do more than generate
-SQL. It can run a multi-step investigation: understand the question,
-plan, query the data, test hypotheses, inspect intermediate results,
-change direction and reach a conclusion backed by evidence.
-
+Analytics does not exist to produce reports, dashboards or SQL queries.
+Its product is a better management decision. LLMs and AI agents change
+how that product is made. Given governed access to corporate data,
+business semantics and analytical methods, an agent can run a multi-step
+investigation: understand the question, plan, query the data, test
+hypotheses, change direction and reach a conclusion backed by evidence.
 We call this **Agentic Analytics**.
 
-The CAPTURE Framework describes how to implement it: from connecting the
+The CAPTURE Framework describes how to implement it, from connecting the
 first analyst to corporate data to a governed analytical capability that
-decision-makers use directly.
+decision-makers use directly. Do not start with months of designing a new
+AI platform. Connect a small group of specialists, solve real problems,
+learn from the failures, formalize what you learn, then scale what
+works.
 
 > **Connect. Play. Scale.**
-
-Do not start with months of designing a new AI platform. Connect a small
-group of specialists, solve real problems, learn from the failures,
-formalize what you learn, then scale what works.
 
 ---
 
@@ -61,27 +37,12 @@ Analytics is usually measured by its output: dashboards delivered,
 studies completed, requests closed, BI adoption, SLA performance,
 infrastructure cost. These numbers describe production, not value.
 
-Analytics creates value when it helps a person understand what is
-happening, compare alternatives and make a better-informed decision.
-The two dimensions that matter are **Decision Velocity** and **Decision
-Quality**: how quickly the organization moves from a signal or question
-to action, and how well-founded the decision is.
-
-The decision cycle:
-
-**Awareness → Insight → Decision → Action → Impact**
-
-**Awareness** starts when the organization detects an event or
-deviation. **Insight** is reached when it understands what happened and
-why well enough to choose an action. The **Decision** becomes
-**Action**, and the result is measured as **Impact**.
-
-The cycle can take minutes. For strategic or cross-functional decisions
-the stages can be days or weeks apart.
-
-Analytics acts most directly on the path from awareness to insight and
-from insight to decision. The fewer barriers between a question and a
-good investigation, the more analysis fits inside the decision window.
+Analytics creates value when it helps a person make a better-informed
+decision. Two dimensions matter: **Decision Velocity**, how quickly the
+organization moves from a signal or question to action, and **Decision
+Quality**, how well-founded the decision is. The fewer barriers between a
+question and a good investigation, the more analysis fits into the time
+in which the decision is made.
 
 ## 1.2. The Constraint Is the Cost of Applying Knowledge, Not a Lack of It
 
@@ -93,7 +54,10 @@ The constraint is applying that knowledge to a new question. That takes
 a specialist who can connect business context, the technical structure
 of the data and a suitable method. So analytical expertise scales mainly
 through people: hiring, training, specialization and how their work is
-organized.
+organized. Dashboards, standard reporting and automation absorb part of
+the demand, but new and ambiguous questions still go through a human
+cycle: formulate the task, transfer context, wait for the investigation,
+clarify, validate the result.
 
 As companies grow, analytics often swings between centralization and
 decentralization. A central team concentrates expertise, standardizes
@@ -179,11 +143,12 @@ perform multi-step analytical work in response to a business question.**
 The user gives a business question, not a technical specification. For
 example:
 
-> Why did NGR decline last week despite an increase in active users?
+> Why did revenue fall last week although the number of active customers
+> grew?
 
 To answer it, an agent may decide which metrics to decompose, pick the
 sources and periods, run several queries, compare segments, test
-alternative explanations, find a shift in player mix, build a chart and
+alternative explanations, find a shift in customer mix, build a chart and
 write up a conclusion backed by the evidence.
 
 A typical cycle:
@@ -267,7 +232,10 @@ models through per-user enterprise or professional subscriptions, instead
 of routing every interaction through metered API usage and maintaining a
 custom platform. This depends on provider terms, usage patterns,
 governance requirements and integrations, so evaluate it before
-committing to an API-heavy custom architecture.
+committing to an API-heavy custom architecture. A custom API-based layer
+is justified when the organization needs what native interfaces cannot
+provide: specialized workflows, central orchestration, custom UX,
+automation or specific integrations.
 
 ## 3.5. Security & Governance
 
@@ -468,13 +436,24 @@ knowledge:
 -   which knowledge applies only to a domain or task.
 
 The Harness moves into Git and is treated as an engineering asset: version
-history, review, tests and controlled deployment.
+history, review, tests and controlled deployment. Git is the source of
+truth; Claude, Codex, Cursor and other agent environments are deployment
+targets.
 
 > **Every fact has one owner. Never copy — reference the owner.**
 
 If a metric definition belongs to the metric-definition layer, it should
 not be copied into five skills and three prompts. If executable logic
 lives in a SQL recipe or code, other components reference it.
+
+| Knowledge type             | Authoritative owner                         |
+|----------------------------|---------------------------------------------|
+| Field / table meaning      | Database metadata / semantic documentation  |
+| Metric formula             | Metric definition                           |
+| Analytical procedure       | Skill                                       |
+| Canonical executable logic | SQL recipe / code                           |
+| Routing / invariants       | Agent instructions                          |
+| Access control             | Infrastructure / database configuration     |
 
 The second principle is **progressive disclosure**. The agent does not
 need the whole knowledge base in every context. A small always-on layer
@@ -555,103 +534,15 @@ a **continuous learning loop**.
 
 ---
 
-# 12. Operating Principles
+# 12. What Changes After CAPTURE
 
-These principles apply at every stage.
-
-## 12.1. Real Work First
-
-Real business questions are the best source of requirements. They show
-which semantics are needed, which errors matter and which skills recur.
-
-## 12.2. Verification Creates Organizational Learning
-
-Fix the cause of an error in the shared knowledge, so that every later
-answer uses the fix.
-
-**Question → Verification → Root Cause → Knowledge Change → Retest**
-
-## 12.3. Every Fact Has One Owner
-
-Each fact or rule has one authoritative layer.
-
-| Knowledge type             | Authoritative owner                         |
-|----------------------------|---------------------------------------------|
-| Field / table meaning      | Database metadata / semantic documentation  |
-| Metric formula             | Metric definition                           |
-| Analytical procedure       | Skill                                       |
-| Canonical executable logic | SQL recipe / code                           |
-| Routing / invariants       | Agent instructions                          |
-| Access control             | Infrastructure / database configuration     |
-
-> **Never copy. Reference the owner.**
-
-## 12.4. Git Is the Source of Truth for the Harness
-
-A mature Harness is version-controlled. Claude, Codex, Cursor and other
-agent environments are deployment targets, not sources of truth.
-
-## 12.5. Progressive Disclosure
-
-Do not load the whole organizational context into every conversation.
-Keep the always-on context small and load domain knowledge and skills
-as needed. This reduces noise and conflicting instructions.
-
-## 12.6. Enforce by Configuration
-
-Security, permissions and critical restrictions are enforced
-technically. A prompt can explain a rule; it does not replace access
-control.
-
-## 12.7. Do Not Build the Platform Before Learning the Problem
-
-Make the architecture more rigorous as real usage shows what needs to be
-standardized. CAPTURE starts with controlled experimentation and turns
-the practice into a platform capability afterwards.
-
-## 12.8. Use Native Interfaces Where They Are the Better Economic Choice
-
-A custom AI platform is not automatically the most efficient
-architecture. If approved native AI environments already provide strong
-models, enterprise controls and the interfaces employees use every day,
-they can be a simpler and cheaper route to adoption.
-
-A custom API-based layer is justified when the organization needs what
-native interfaces cannot provide: specialized workflows, central
-orchestration, custom UX, automation or specific integrations. Decide on
-**total economics and control requirements**. Agentic Analytics does not
-require a custom front end.
-
----
-
-# 13. What Changes After CAPTURE
-
-## For Decision-Makers
-
-Decision-makers get direct access to a governed analytical capability.
-An investigation can start when the question comes up, without a
-request waiting for analyst capacity. More hypotheses fit into the same
-decision window, and analytical queues matter less.
-
-Demand can also grow. Questions that seemed too small, too exploratory or
-too expensive for a formal request can now be investigated.
-
-## For Analysts
-
-Agents become part of daily work. Analysts spend less time on repetitive
-execution and more on complex research, methodology, quality, semantics
-and the Harness. The role stays and becomes more engineering-oriented.
-
-## For the Organization
-
-The economics of analytical expertise change. Before, expertise was
-available when a particular specialist applied it to a particular
-question. Increasingly it is formalized and reused through a shared
-capability.
-
-This lowers the human effort per additional decision and lets analytical
-capacity grow faster than analytical headcount. In the target state both
-dimensions improve:
+Decision-makers can start an investigation when a question comes up,
+without waiting for analyst capacity, and explore questions that were
+too small or too exploratory for a formal request. Analysts spend less
+time on routine execution and more on research, methodology, semantics
+and the Harness. Expertise that one specialist used to apply to one
+question is formalized and reused, so analytical capacity can grow faster
+than headcount.
 
 **Decision Velocity ↑**\
 **Decision Quality ↑**
@@ -659,48 +550,16 @@ dimensions improve:
 > **Analytics moves from a service delivered by a function towards a
 > capability embedded across the organization.**
 
-The analytics function stays; its expertise reaches the rest of the
-organization through the shared capability.
+Analytics is also a practical place to start an AI-native
+transformation, or a core capability to build alongside one that is
+already underway: it has corporate data, experts, measurable outcomes and
+a direct link to decisions. What a company learns here about delegating
+work to agents, verifying it and giving agents governed access carries
+over to Finance, Risk, Product and Operations.
 
 ---
 
-# 14. Agentic Analytics and the AI-Native Transformation
-
-Companies are moving from isolated AI use cases to a model where
-employees work alongside agents every day, and AI has governed access to
-corporate context, knowledge, data and tools.
-
-For a company that has not started an AI-native transformation, Agentic
-Analytics is one of the most practical entry points. Analytics already
-has corporate data, experts, digital workflows, measurable outcomes and a
-direct link to management decisions, so AI moves from discussion into
-operational practice.
-
-For a company already using AI in engineering, support, operations or
-elsewhere, Agentic Analytics is not a first step. It is one of the core
-capabilities that connect AI to governed corporate context and to
-decisions.
-
-In both cases the aim is to lay the foundations for **human + agent
-workflows** across the organization. Corporate knowledge has to become structured and
-machine-accessible. Identity and permissions have to support access
-through agents. The organization has to learn what can be delegated,
-what must be verified and where human judgment is required.
-
-Analytics is a function where these patterns can be learned and measured
-clearly; the lessons then carry over to Finance, Risk, Product,
-Operations and other knowledge-heavy areas. The measure is how quickly a
-company accumulates this learning.
-Organizations that learn earlier will be able to scale faster as models
-and tools improve.
-
-> **If the AI-native transformation has not started, Agentic Analytics
-> is a good place to begin. If it is underway, Agentic Analytics is a
-> core capability to build alongside it.**
-
----
-
-# 15. Where to Start
+# 13. Where to Start
 
 The first step can be small. You do not need a new platform, a full
 description of the company's semantics or hundreds of users on day one.
