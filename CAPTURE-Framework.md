@@ -125,8 +125,8 @@ results. Agents add the ability to act: open sources, run queries and
 code, read intermediate output and continue.
 
 Text-to-SQL turns a sentence into a query. Agentic Analytics runs the
-investigation that a business question needs, so the unit of work is the
-**analytical task**, not the query or the report.
+investigation that a business question needs. The unit of work is the
+**analytical task**.
 
 ## 1.4. Analysts Are Augmented First
 
@@ -138,8 +138,7 @@ Each analyst gets an agent that speeds up SQL, data exploration,
 decomposition, modelling, visualization and routine technical work.
 Tasks that took hours or days can often be done in minutes or hours.
 
-The analyst's role changes more than their speed. As the agent takes on
-execution, analysts spend more time on what makes the capability
+As the agent takes on execution, analysts spend more time on what makes the capability
 reliable: checking conclusions, refining business semantics, formalizing
 methods, finding edge cases and turning their expertise into reusable
 knowledge.
@@ -169,9 +168,6 @@ request and a wait, decision-makers filter their own curiosity, and many
 hypotheses never become a task. When the capability is in their working
 interface, those questions can be explored on the spot.
 
-> **Agentic Analytics also answers questions that previously were never
-> asked.**
-
 ---
 
 # 2. What Is Agentic Analytics?
@@ -195,9 +191,8 @@ A typical cycle:
 **Business Question → Understand → Plan → Query & Analyse → Test →
 Iterate → Explain**
 
-What makes it agentic is not autonomy for its own sake but a sequence of
-connected actions: the agent reads intermediate results and adjusts the
-next step.
+It is agentic because the agent performs a sequence of connected
+actions: it reads intermediate results and adjusts the next step.
 
 The human stays in the loop. Depending on the system's maturity, the
 human asks the question, validates the result, decides which actions are
@@ -288,8 +283,8 @@ environments in use.
 
 # 4. The CAPTURE Framework
 
-CAPTURE is a sequence for implementing Agentic Analytics. It is a
-generalization of a real implementation, not a theoretical model: make
+CAPTURE is a sequence for implementing Agentic Analytics. It generalizes
+a real implementation: make
 the capability work in a constrained environment, teach it with real
 questions, extend validation across the analytics team, structure the
 knowledge, and only then open it to business users.
@@ -355,8 +350,8 @@ and connectors, controlled credentials, care with sensitive data and no
 unnecessary write access. A pilot should not run on an employee's
 personal AI account with uncontrolled production access.
 
-> **The goal of CONNECT is to get the first agent working safely with
-> real company data, not to build the system.**
+> **CONNECT is done when the first agent works safely with real company
+> data.**
 
 ---
 
@@ -377,13 +372,12 @@ result.
 
 The first answers will expose problems. The agent may pick the wrong
 table, misread a field, use an outdated source, make a wrong join, miss
-an internal metric definition or misinterpret a business term. That is
-not a failed experiment: each error shows **which corporate context the
-system is missing**.
+an internal metric definition or misinterpret a business term. Each error shows **which corporate context
+the system is missing**.
 
 Lightweight instructions follow from these errors: table descriptions,
 source-selection rules, basic skills, metric definitions and routing
-instructions. Do not try to describe the whole organization in advance.
+instructions.
 
 > **Do not design Agentic Analytics in theory. Let real analytical work
 > show what the system needs to know.**
@@ -432,7 +426,7 @@ Once the setup works reliably on a meaningful set of real questions,
 roll it out to the whole analytics team. More analysts get an agent and
 use it every day, which raises productivity.
 
-The second effect matters as much. Each analyst brings new domains,
+Each analyst also brings new domains,
 question types, validation habits and business knowledge. There are many
 more real test cases, and they surface inaccuracies the pilot group
 would not have met.
@@ -522,8 +516,7 @@ The test:
 > **The agent should never give a user access to data they could not
 > legitimately access without the agent.**
 
-Security was not ignored until now: minimum guardrails exist from
-CONNECT. At this stage the architecture has to support many users with
+Minimum guardrails exist from CONNECT. At this stage the architecture has to support many users with
 different permissions, at controlled scale.
 
 ---
@@ -547,9 +540,9 @@ ask follow-up questions, how to check evidence, when to involve an
 analyst and where human judgment is still required.
 
 The most effective format is a hands-on workshop with the user's own
-questions and real company data. The aim is not to teach prompting but
-to show a new way of working: a business question can be investigated
-directly in a dialogue with the analytical capability.
+questions and real company data. It shows a new way of working: a
+business question can be investigated directly in a dialogue with the
+analytical capability.
 
 > **Democratization does not mean giving everyone access to everything.
 > It means giving every decision-maker direct access to the analytical
@@ -573,8 +566,8 @@ which semantics are needed, which errors matter and which skills recur.
 
 ## 12.2. Verification Creates Organizational Learning
 
-An error should become a reusable improvement, not a one-off correction
-in a chat.
+Fix the cause of an error in the shared knowledge, so that every later
+answer uses the fix.
 
 **Question → Verification → Root Cause → Knowledge Change → Retest**
 
@@ -626,8 +619,8 @@ they can be a simpler and cheaper route to adoption.
 A custom API-based layer is justified when the organization needs what
 native interfaces cannot provide: specialized workflows, central
 orchestration, custom UX, automation or specific integrations. Decide on
-**total economics and control requirements**, not on the assumption that
-Agentic Analytics needs a custom front end.
+**total economics and control requirements**. Agentic Analytics does not
+require a custom front end.
 
 ---
 
@@ -636,8 +629,8 @@ Agentic Analytics needs a custom front end.
 ## For Decision-Makers
 
 Decision-makers get direct access to a governed analytical capability.
-An investigation can start when the question comes up, not after a
-request waits for analyst capacity. More hypotheses fit into the same
+An investigation can start when the question comes up, without a
+request waiting for analyst capacity. More hypotheses fit into the same
 decision window, and analytical queues matter less.
 
 Demand can also grow. Questions that seemed too small, too exploratory or
@@ -647,8 +640,7 @@ too expensive for a formal request can now be investigated.
 
 Agents become part of daily work. Analysts spend less time on repetitive
 execution and more on complex research, methodology, quality, semantics
-and the Harness. The role does not disappear; it becomes more
-engineering-oriented and reaches further.
+and the Harness. The role stays and becomes more engineering-oriented.
 
 ## For the Organization
 
@@ -667,8 +659,8 @@ dimensions improve:
 > **Analytics moves from a service delivered by a function towards a
 > capability embedded across the organization.**
 
-The analytics function stays. What changes is how its expertise reaches
-the rest of the organization.
+The analytics function stays; its expertise reaches the rest of the
+organization through the shared capability.
 
 ---
 
@@ -690,16 +682,15 @@ capabilities that connect AI to governed corporate context and to
 decisions.
 
 In both cases the aim is to lay the foundations for **human + agent
-workflows** across the organization, rather than add AI to isolated
-tasks. Corporate knowledge has to become structured and
+workflows** across the organization. Corporate knowledge has to become structured and
 machine-accessible. Identity and permissions have to support access
 through agents. The organization has to learn what can be delegated,
 what must be verified and where human judgment is required.
 
 Analytics is a function where these patterns can be learned and measured
 clearly; the lessons then carry over to Finance, Risk, Product,
-Operations and other knowledge-heavy areas. What matters is how quickly a
-company accumulates this learning, not whether it has AI initiatives.
+Operations and other knowledge-heavy areas. The measure is how quickly a
+company accumulates this learning.
 Organizations that learn earlier will be able to scale faster as models
 and tools improve.
 
